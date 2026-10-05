@@ -90,6 +90,14 @@ return {
 				},
 			})
 
+			vim.lsp.config("sourcekit", {
+				capabilities = capabilities,
+				on_attach = on_attach,
+				filetypes = { "swift", "objc", "objcpp" },
+				root_markers = { "WORKSPACE", ".bsp", "Package.swift" },
+				cmd = { "/home/ryan/.local/share/swiftly/bin/sourcekit-lsp" }
+			})
+			vim.lsp.enable("sourcekit")
 		end,
 	},
 	-- {

@@ -69,6 +69,14 @@ return {
 					},
 				})
 			end, { desc = "Open nvim configs with file explorer" })
+
+			vim.keymap.set("n", "<leader>sn", function()
+				MiniPick.builtin.files({}, {
+					source = {
+						cwd = "~/Documents/Obsidian/Personal",
+					},
+				})
+			end, { desc = "Open obsidian notes with file explorer" })
 		end,
 	},
 }
