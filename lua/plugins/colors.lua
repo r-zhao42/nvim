@@ -14,9 +14,9 @@ return {
 			require("mini.icons").setup()
 		end,
 	},
-	{ "RedsXDD/neopywal.nvim", 
-	config = function() 
-		vim.cmd("colorscheme neopywal")
-	end 
-	}
+	-- { "RedsXDD/neopywal.nvim", 
+	-- config = function() 
+	-- 	vim.cmd("colorscheme neopywal")
+	-- end 
+	-- }
 }
