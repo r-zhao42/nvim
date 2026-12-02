@@ -69,7 +69,9 @@ return {
 			end
 
 			local servers = {
+				clangd = {},
 				lua_ls = {},
+				kotlin_lsp = {},
 			}
 			local ensure_installed = vim.tbl_keys(servers)
 			require("mason-tool-installer").setup({ ensure_installed = ensure_installed })
