@@ -51,6 +51,17 @@ return {
 					row = 0,
 					col = 1
 				},
+				on_attach = function(bufnr)
+					local gitsigns = require('gitsigns')
+					vim.keymap.set("n", "<leader>gn", function()
+						gitsigns.nav_hunk('next')
+					end, { buffer = bufnr, desc = "Next git hunk" })
+					vim.keymap.set("n", "<leader>gp", function()
+						gitsigns.nav_hunk('prev')
+					end, { buffer = bufnr, desc = "Previous git hunk" })
+					vim.keymap.set("n", "<leader>gd", "<cmd>Gitsigns preview_hunk<cr>", { buffer = bufnr, desc = "Previous git hunk" })
+					vim.keymap.set("n", "<leader>gq", "<cmd>Gitsigns setqflist all<cr>", { buffer = bufnr, desc = "Open quickfix with git changes" })
+				end,
 			}
 		end
 	}

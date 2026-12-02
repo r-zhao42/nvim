@@ -1,0 +1,8 @@
+#!/bin/bash
+# Neovim starts the LSP process with cwd set to the detected root_dir,
+# so we look for .bsp/sourcekit-lsp relative to cwd.
+if [ -x ".bsp/sourcekit-lsp" ]; then
+    exec .bsp/sourcekit-lsp "$@"
+else
+    exec sourcekit-lsp "$@"
+fi

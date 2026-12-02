@@ -12,9 +12,9 @@ return {
 				},
 			})
 
-			vim.keymap.set("n", "<leader>f", ":Pick files<CR>", { desc = "Search files" })
-			vim.keymap.set("n", "<leader>h", ":Pick help<CR>", { desc = "Search help" })
-			vim.keymap.set("n", "<leader>g", ":Pick grep_live<CR>", { desc = "Search live grep" })
+			vim.keymap.set("n", "<leader>sf", ":Pick files<CR>", { desc = "Search files" })
+			vim.keymap.set("n", "<leader>sh", ":Pick help<CR>", { desc = "Search help" })
+			vim.keymap.set("n", "<leader>sg", ":Pick grep_live<CR>", { desc = "Search live grep" })
 
 			vim.keymap.set("n", "<leader>r", function ()
 				MiniExtra.pickers.oldfiles() 
@@ -27,6 +27,8 @@ return {
 			vim.keymap.set("n", "<leader>:", function ()
 				MiniExtra.pickers.commands()
 			end, { desc = "Search [:] commands" } )
+
+			vim.keymap.set("n", "<leader>sb", ":Pick buffers<CR>", { desc = "Search buffers" })
 		end,
 	},
 	{

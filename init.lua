@@ -16,9 +16,9 @@ vim.opt.cursorline = true
 vim.opt.scrolloff = 10
 vim.opt.conceallevel = 1
 
--- vim.keymap.set('n', '<leader>o', ':update<CR> :so<CR>', { desc = 'Source current file' })
+-- vim.keymap.set('n', '<leader>so', ':update<CR> :so<CR>', { desc = 'Source current file' })
+
 vim.keymap.set('n', '<leader>w', ':write<CR>')
-vim.keymap.set('n', '<leader>q', ':quit<CR>')
 vim.keymap.set('n', 'H', '^')
 vim.keymap.set('n', 'L', '$')
 vim.keymap.set('n', '<Esc>', '<cmd>nohlsearch<CR>')
@@ -28,7 +28,10 @@ vim.keymap.set('n', '<C-j>', '<C-w><C-j>', { desc = 'Move focus to the lower win
 vim.keymap.set('n', '<C-k>', '<C-w><C-k>', { desc = 'Move focus to the upper window' })
 vim.keymap.set({ 'n', 'v' }, '<leader>p', '"0p', { desc = 'Paste from the register 0 (yank register)' })
 vim.keymap.set('n', '<leader>lf', vim.lsp.buf.format, { desc = 'Format buffer' })
-vim.keymap.set('n', '<leader>cc', '<cmd>cclose<cr>', { desc = 'Close quickfix list' })
+vim.keymap.set('n', '<leader>qc', '<cmd>cclose<cr>', { desc = 'Close quickfix list' })
+vim.keymap.set('n', '<leader>qo', '<cmd>copen<cr>', { desc = 'Open quickfix list' })
+vim.keymap.set('n', '<leader>qn', '<cmd>cnext<cr>', { desc = 'Next in quickfix list' })
+vim.keymap.set('n', '<leader>qp', '<cmd>cprev<cr>', { desc = 'Prev in quick fix list' })
 
 vim.keymap.set('t', '<C-[>', [[<C-\><C-n>]], { desc = 'Exit terminal mode' })
 
