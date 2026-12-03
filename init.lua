@@ -15,6 +15,8 @@ vim.opt.smartcase = true
 vim.opt.cursorline = true
 vim.opt.scrolloff = 10
 vim.opt.conceallevel = 1
+vim.o.pumborder = "double"
+
 
 vim.keymap.set("n", "<leader>cr", ":w<CR>:restart<CR>", { desc = "save file and restart nvim" })
 -- vim.keymap.set('n', '<leader>so', ':update<CR> :so<CR>', { desc = 'Source current file' })
@@ -300,7 +302,13 @@ require("mason-tool-installer").setup({ ensure_installed = ensure_installed })
 
 -- Automatically enables installed servers using the vim.lsp.config() definitions above
 require("mason-lspconfig").setup()
-require("mini.completion").setup()
+require("mini.completion").setup({
+	window = {
+    info = { border = "rounded" },
+    signature = {  border = "rounded" },
+  },
+})
+
 
 
 --- Markdown
