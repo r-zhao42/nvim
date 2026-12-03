@@ -270,56 +270,36 @@ local on_attach = function(_, bufnr)
 	opts.desc = "Restart LSP"
 	keymap.set("n", "<leader>rl", ":LspRestart | LspStart<CR>", opts)
 end
-
 local servers = {
 	clangd = {},
 	lua_ls = {
-		runtime = {
-			version = "LuaJIT",
-		},
-		diagnostics = {
-			globals = { "vim" },
-		},
-		workspace = {
-			checkThirdParty = false,
-			library = vim.api.nvim_get_runtime_file("", true),
-		},
 		settings = {
-    Lua = {
-      diagnostics = {
-        globals = { "vim" },
-      },
-    },
-  },
+			Lua = {
+				diagnostics = {
+					globals = { "vim" },
+				},
+				workspace = {
+					checkThirdParty = false,
+					library = vim.api.nvim_get_runtime_file("", true),
+				},
+			},
+		},
 	},
 	kotlin_lsp = {},
 }
 
+-- Apply capabilities, on_attach, and custom settings to each server
+for server_name, server in pairs(servers) do
+	server.capabilities = vim.tbl_deep_extend("force", {}, capabilities, server.capabilities or {})
+	server.on_attach = on_attach
+	vim.lsp.config(server_name, server)
+end
+
 local ensure_installed = vim.tbl_keys(servers)
 require("mason-tool-installer").setup({ ensure_installed = ensure_installed })
-require("mason-lspconfig").setup({
-	ensure_installed = {}, -- explicitly set to an empty table (Kickstart populates installs via mason-tool-installer)
-	automatic_installation = false,
-	handlers = {
-		function(server_name)
-			local server = servers[server_name] or {}
-			server.capabilities = vim.tbl_deep_extend("force", {}, capabilities, server.capabilities or {})
-			server.on_attach = on_attach
-			vim.lsp.config(server_name, server)
-			vim.lsp.enable(server_name)
-		end,
-	},
-})
 
--- vim.lsp.config("sourcekit", {
--- 	capabilities = capabilities,
--- 	on_attach = on_attach,
--- 	filetypes = { "swift", "objc", "objcpp" },
--- 	root_markers = { "WORKSPACE", ".bsp", "Package.swift" },
--- 	cmd = { "/home/ryan/.local/share/swiftly/bin/sourcekit-lsp" },
--- })
--- vim.lsp.enable("sourcekit")
-
+-- Automatically enables installed servers using the vim.lsp.config() definitions above
+require("mason-lspconfig").setup()
 require("mini.completion").setup()
 
 
