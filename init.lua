@@ -64,7 +64,7 @@ vim.api.nvim_create_autocmd("FileType", {
 vim.pack.add({
 	{ src = "https://github.com/catppuccin/nvim",  name = "catppuccin" },
 	{ src = "https://github.com/rose-pine/neovim", name = "rose-pine" },
-	"https://github.com/echasnovski/mini.icons",
+	"https://github.com/nvim-mini/mini.icons",
 	"https://github.com/nvim-mini/mini.files",
 	"https://github.com/nvim-mini/mini.extra",
 	"https://github.com/nvim-mini/mini.pick",
@@ -89,7 +89,7 @@ vim.pack.add({
 	"https://github.com/nvim-lua/plenary.nvim",
 	"https://github.com/epwalsh/obsidian.nvim",
 
-	"nvim-treesitter/nvim-treesitter",
+	"https://github.com/nvim-treesitter/nvim-treesitter",
 
 	"https://github.com/nvim-mini/mini.clue",
 	"https://github.com/folke/twilight.nvim",
@@ -100,8 +100,9 @@ vim.pack.add({
 require("mini.icons").setup()
 vim.cmd.colorscheme "rose-pine"
 
-require('mini.files').setup()
-vim.keymap.set('n', '-', ":lua MiniFiles.open(vim.api.nvim_buf_get_name(0), true)<CR>",
+require('mini.files').setup({})
+
+vim.keymap.set('n', '-', ":lua MiniFiles.open()<CR>",
 	{ desc = "Open file explorer" })
 
 
