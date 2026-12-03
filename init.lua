@@ -1,20 +1,20 @@
-vim.opt.number = true
-vim.opt.relativenumber = true
-vim.opt.tabstop = 2
-vim.opt.shiftwidth = 2
-vim.opt.wrap = false
-vim.opt.swapfile = false
+vim.o.number = true
+vim.o.relativenumber = true
+vim.o.tabstop = 2
+vim.o.shiftwidth = 2
+vim.o.wrap = false
+vim.o.swapfile = false
 vim.g.mapleader = " "
 vim.g.have_nerd_font = true
-vim.opt.signcolumn = "yes"
-vim.opt.winborder = "rounded"
-vim.opt.breakindent = true
-vim.opt.undofile = true
-vim.opt.ignorecase = true
-vim.opt.smartcase = true
-vim.opt.cursorline = true
-vim.opt.scrolloff = 10
-vim.opt.conceallevel = 1
+vim.o.signcolumn = "yes"
+vim.o.winborder = "rounded"
+vim.o.breakindent = true
+vim.o.undofile = true
+vim.o.ignorecase = true
+vim.o.smartcase = true
+vim.o.cursorline = true
+vim.o.scrolloff = 10
+vim.o.conceallevel = 1
 vim.o.pumborder = "double"
 
 
@@ -62,9 +62,11 @@ vim.api.nvim_create_autocmd("FileType", {
 
 
 vim.pack.add({
+	-- colorscheme
 	{ src = "https://github.com/catppuccin/nvim",  name = "catppuccin" },
 	{ src = "https://github.com/rose-pine/neovim", name = "rose-pine" },
-	"https://github.com/nvim-mini/mini.icons",
+	-- misc
+	"https://github.com/echasnovski/mini.icons",
 	"https://github.com/nvim-mini/mini.files",
 	"https://github.com/nvim-mini/mini.extra",
 	"https://github.com/nvim-mini/mini.pick",
@@ -75,7 +77,7 @@ vim.pack.add({
 	"https://github.com/lewis6991/gitsigns.nvim",
 	"https://github.com/nvim-mini/mini.statusline",
 
-	--- lsp
+	--- lsp + treesitter
 	"https://github.com/mason-org/mason.nvim",
 	"https://github.com/neovim/nvim-lspconfig",
 	"https://github.com/mason-org/mason.nvim",
@@ -83,13 +85,12 @@ vim.pack.add({
 	"https://github.com/WhoIsSethDaniel/mason-tool-installer.nvim",
 	"https://github.com/antosha417/nvim-lsp-file-operations",
 	"https://github.com/nvim-mini/mini.completion",
+	"nvim-treesitter/nvim-treesitter",
 
 	-- markdown
 	"https://github.com/MeanderingProgrammer/render-markdown.nvim",
 	"https://github.com/nvim-lua/plenary.nvim",
 	"https://github.com/epwalsh/obsidian.nvim",
-
-	"https://github.com/nvim-treesitter/nvim-treesitter",
 
 	"https://github.com/nvim-mini/mini.clue",
 	"https://github.com/folke/twilight.nvim",
@@ -412,3 +413,4 @@ starter.setup({
 		starter.gen_hook.aligning("center", "center"),
 	},
 })
+
